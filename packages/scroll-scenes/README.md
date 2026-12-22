@@ -44,6 +44,22 @@ Then write the captions as ordinary HTML and mount the scene on them:
 
 No build step is needed. Any number of captions works; they are spread over the scene.
 
+### With npm and a bundler
+
+```bash
+npm install @museum-kits/scroll-scenes
+```
+
+```js
+import { mount } from "@museum-kits/scroll-scenes";
+import skyline from "@museum-kits/scroll-scenes/scenes/skyline";
+import "@museum-kits/scroll-scenes/style.css";
+
+mount(document.querySelector("#intro"), skyline);
+```
+
+With the package installed, `npx scroll-scenes add skyline` copies a scene out of it, for the day you want to change one.
+
 To pick by eye instead, run the gallery. It lets you change words and colours and download one HTML file that works offline:
 
 ```bash
