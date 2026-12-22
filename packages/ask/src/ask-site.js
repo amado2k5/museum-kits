@@ -8,7 +8,7 @@ const CSS = `:host{display:block;--a:var(--ask-accent,light-dark(#0f5f73,#86cbd8
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const safe = (u) => { try { return /^https?:$/.test(new URL(u, location.href).protocol) ? u : "#"; } catch { return "#"; } };
 
-class AskSite extends HTMLElement {
+class AskSite extends (globalThis.HTMLElement ?? class {}) {          // a server that renders pages can import this too
   async connectedCallback() {
     if (this.shadowRoot) return;
     const base = new URL(this.getAttribute("index") ?? "./", this.hasAttribute("index") ? location.href : import.meta.url), root = this.attachShadow({ mode: "open" });
@@ -41,4 +41,4 @@ class AskSite extends HTMLElement {
     this.dispatchEvent(new CustomEvent("ask-answer", { detail: r, bubbles: true }));
   }
 }
-if (!customElements.get("ask-site")) customElements.define("ask-site", AskSite);
+if (globalThis.customElements && !customElements.get("ask-site")) customElements.define("ask-site", AskSite);

@@ -5,11 +5,60 @@
   "type": "module",
   "license": "MIT",
   "homepage": "https://github.com/amado2k5/museum-kits/tree/main/packages/ask",
-  "repository": { "type": "git", "url": "git+https://github.com/amado2k5/museum-kits.git", "directory": "packages/ask" },
-  "keywords": ["static-site-search", "question-answering", "extractive", "offline", "web-component", "mcp", "documentation", "withastro"],
-  "engines": { "node": ">=20" },
-  "bin": { "ask": "bin/ask.mjs" },
-  "exports": { ".": "./src/engine.js", "./text": "./src/text.js", "./element": "./src/ask-site.js", "./build": "./tools/build.mjs", "./package.json": "./package.json" },
-  "files": ["src", "bin", "tools", "page"],
-  "sideEffects": ["./src/ask-site.js"]
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amado2k5/museum-kits.git",
+    "directory": "packages/ask"
+  },
+  "keywords": [
+    "static-site-search",
+    "question-answering",
+    "extractive",
+    "offline",
+    "web-component",
+    "mcp",
+    "documentation",
+    "withastro"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "ask": "bin/ask.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/engine.d.ts",
+      "default": "./src/engine.js"
+    },
+    "./text": {
+      "types": "./src/text.d.ts",
+      "default": "./src/text.js"
+    },
+    "./element": {
+      "types": "./src/ask-site.d.ts",
+      "default": "./src/ask-site.js"
+    },
+    "./build": {
+      "types": "./tools/build.d.mts",
+      "default": "./tools/build.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "bin",
+    "tools",
+    "page",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "./src/ask-site.js"
+  ],
+  "bugs": {
+    "url": "https://github.com/amado2k5/museum-kits/issues"
+  },
+  "scripts": {
+    "prepublishOnly": "node --test test/ask.test.mjs"
+  }
 }
