@@ -2,6 +2,8 @@
 
 Illustrated intros that play as the reader scrolls. Six scenes, drawn in code: no image files, no video, no dependencies. Copy one, change the words and the colours, and own it.
 
+![The voyage scene: a boat sails from a harbour through a storm to a lit town](https://raw.githubusercontent.com/amado2k5/museum-kits/main/docs/media/voyage.gif)
+
 They come from [islam.museum](https://islam.museum), where the originals run live on the landing pages.
 
 | Scene | What happens |

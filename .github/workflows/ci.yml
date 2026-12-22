@@ -18,6 +18,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run check:private
+      - run: node toolbox/names.mjs
   browsers:
     runs-on: ubuntu-latest
     strategy:
@@ -30,6 +31,8 @@ jobs:
         with: { node-version: 24 }
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - if: matrix.browser == 'chromium'
+        run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
       - run: npm run test:browser
         env: { BROWSERS: "${{ matrix.browser }}" }
   bridge:
@@ -44,5 +47,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "${{ matrix.python }}" }
       - run: python -m unittest discover -s agent-bridge/test -v
+      - run: python -m unittest discover -s toolbox/test -v
       - if: runner.os == 'Linux'
         run: bash agent-bridge/test/test_setup.sh

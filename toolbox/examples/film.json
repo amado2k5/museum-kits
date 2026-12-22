@@ -1,0 +1,10 @@
+{
+  "url": "http://127.0.0.1:4880/",
+  "size": [1280, 720],
+  "voice": ["say", "-o", "{out}", "--data-format=LEI16@44100", "{text}"],
+  "scenes": [
+    { "say": "Pick a scene.", "do": [["click", "[data-id=voyage]"], ["wait", 0.5]] },
+    { "say": "Write your own words.", "do": [["type", "#words input", " (mine)"]] },
+    { "say": "Then take the file.", "do": [["point", "#download"]] }
+  ]
+}

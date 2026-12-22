@@ -1,0 +1,19 @@
+# Publishes an image for Intel and Arm to ghcr.io when you push a tag such as v0.2.0.
+# Set-up: https://github.com/amado2k5/museum-kits/tree/main/starters/release
+name: Release the container
+on: { push: { tags: ["v*"] } }
+permissions: { contents: read }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker buildx build --platform linux/amd64,linux/arm64 -t "$image:${GITHUB_REF_NAME#v}" -t "$image:latest" --push .

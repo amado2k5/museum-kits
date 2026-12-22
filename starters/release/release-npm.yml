@@ -1,0 +1,26 @@
+# Publishes to npm when you push a tag such as v0.2.0. Set-up: https://github.com/amado2k5/museum-kits/tree/main/starters/release
+name: Release to npm
+on: { push: { tags: ["v*"] } }
+permissions: { contents: read }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, registry-url: "https://registry.npmjs.org" }
+      - run: npm ci
+      - run: npm test
+      - name: The tag is the version
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - name: Install the packed file like a stranger
+        run: |
+          file="$PWD/$(npm pack --silent | tail -1)"; name="$(node -p 'require("./package.json").name')"
+          cd "$(mktemp -d)" && npm init -y >/dev/null && npm install "$file"
+          test -f "node_modules/$name/package.json"
+      - name: Publish, unless this version is there
+        run: |
+          id="$(node -p 'const p = require("./package.json"); `${p.name}@${p.version}`')"
+          if npm view "$id" version >/dev/null 2>&1; then echo "$id is on npm already"; else npm publish --access public; fi

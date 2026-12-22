@@ -1,4 +1,4 @@
-import json, os, re, subprocess, sys, tempfile, threading, time, unittest
+import json, os, re, shutil, subprocess, sys, tempfile, threading, time, unittest
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; TOOL = HERE.parent / "bridge.py"
 sys.path.insert(0, str(HERE.parent)); import bridge as B
@@ -6,7 +6,7 @@ sys.path.insert(0, str(HERE.parent)); import bridge as B
 
 class Case(unittest.TestCase):
     def setUp(self):
-        self._t = tempfile.TemporaryDirectory(ignore_cleanup_errors=True); self.t = Path(self._t.name); self.addCleanup(self._t.cleanup)
+        self.t = Path(tempfile.mkdtemp()).resolve(); self.addCleanup(shutil.rmtree, self.t, True)
         subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(self.t / "hub.git")], check=True)
         self.clone("mac"); self.run_in("mac", "init", tool=TOOL); self.run_in("mac", "join", "mac")
 

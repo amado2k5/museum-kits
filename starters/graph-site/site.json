@@ -1,0 +1,13 @@
+{
+  "name": "River Town",
+  "about": "A small example of a site built from linked records. The town and everyone in it are invented.",
+  "url": "https://example.com",
+  "lang": "en",
+  "classes": { "place": "Places", "person": "People", "event": "Events" },
+  "relations": {
+    "located-in": { "say": "Located in", "inverse": "Contains" },
+    "built-by": { "say": "Built by", "inverse": "Built" },
+    "took-place-at": { "say": "Took place at", "inverse": "What happened here" },
+    "took-part-in": { "say": "Took part in", "inverse": "Who took part" }
+  }
+}
