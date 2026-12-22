@@ -1,0 +1,31 @@
+# Publishes one package to npm when a person pushes its tag, such as scroll-scenes@0.2.0, and approves the run in the
+# "release" environment. No token is stored: npm trusts this file. Set-up: RELEASING.md
+name: Release to npm
+on: { push: { tags: ["*@[0-9]*"] } }
+permissions: { contents: read }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, registry-url: "https://registry.npmjs.org" }
+      - run: npm ci
+      - name: The tag names a package and its version
+        run: |
+          kit="${GITHUB_REF_NAME%@*}"; dir="packages/$kit"
+          test -f "$dir/package.json"
+          test "$(node -p 'require("./'"$dir"'/package.json").version')" = "${GITHUB_REF_NAME##*@}"
+          grep -q "^## ${GITHUB_REF_NAME##*@}$" "$dir/CHANGELOG.md"
+          echo "DIR=$dir" >> "$GITHUB_ENV"
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+        env: { BROWSERS: chromium }
+      - name: Publish, unless this version is there
+        working-directory: ${{ env.DIR }}
+        run: |
+          id="$(node -p 'const p = require("./package.json"); p.name + "@" + p.version')"
+          if npm view "$id" version >/dev/null 2>&1; then echo "$id is on npm already"; else npm publish --access public; fi

@@ -44,15 +44,15 @@ ${captions()}
 </html>
 `;
 }
-const code = () => `<!-- npm install @museum-kits/scroll-scenes, or copy the files from GitHub -->
+const code = () => `<!-- First, in your project: npx github:amado2k5/museum-kits scenes add ${cur.id} --to scroll-scenes -->
+<link rel="stylesheet" href="./scroll-scenes/scroll-scenes.css">
 <section id="intro">
 ${captions()}
 </section>
 
 <script type="module">
-  import { mount } from "@museum-kits/scroll-scenes";
-  import scene from "@museum-kits/scroll-scenes/scenes/${cur.id}";
-  import "@museum-kits/scroll-scenes/style.css";
+  import { mount } from "./scroll-scenes/scroll-scenes.js";
+  import scene from "./scroll-scenes/scenes/${cur.id}.js";
   mount(document.getElementById("intro"), scene${options()});
 </script>
 `;

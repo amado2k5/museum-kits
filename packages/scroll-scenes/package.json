@@ -19,7 +19,10 @@
     "hero",
     "rtl",
     "reduced-motion",
-    "vanilla-js"
+    "vanilla-js",
+    "scroll",
+    "web-animation",
+    "accessible"
   ],
   "exports": {
     ".": {
@@ -43,9 +46,16 @@
     "src",
     "bin",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "*.css"
-  ]
+  ],
+  "bugs": {
+    "url": "https://github.com/amado2k5/museum-kits/issues"
+  },
+  "scripts": {
+    "prepublishOnly": "node --test test/package.test.mjs"
+  }
 }
