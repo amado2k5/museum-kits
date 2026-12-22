@@ -27,7 +27,7 @@ export function readHtml(html, ignore = []) {
     if (name === main) inside = true; if (!inside) continue;
     const names = `${attr(t, "class") ?? ""} ${attr(t, "id") ?? ""}`.split(/\s+/), skip = SKIP.has(name) || attr(t, "hidden") !== null || attr(t, "aria-hidden") === "true" || attr(t, "data-ask-ignore") !== null || attr(t, "role") === "navigation" || (main === "body" && ["header", "footer"].includes(name)) || names.some((n) => n && ignore.includes(n));
     if (!VOID.has(name) && !t.endsWith("/>")) { stack.push({ name, skip }); if (skip) depth++; }
-    if (depth) continue; if (/^h[1-6]$/.test(name)) h = { name, text: "", id: attr(t, "id") ?? [...stack].reverse().map((s) => s.id).find(Boolean) }; else if (name === "pre") { raw = true; cur.text += "\n"; } else if (name === "li") cur.text += "\n• "; else if (BLOCK.has(name)) cur.text += "\n"; else if (name === "img" && attr(t, "alt")) cur.text += ` ${attr(t, "alt")} `;
+    if (depth) continue; if (/^h[1-6]$/.test(name)) h = { name, text: "", id: attr(t, "id") ?? [...stack].reverse().map((s) => s.id).find(Boolean) }; else if (name === "pre") { raw = true; cur.text += "\n"; } else if (name === "li") cur.text += "\n• "; else if (name === "dt") cur.text += "\n"; else if (name === "dd") cur.text = `${cur.text.trimEnd()}: `; else if (BLOCK.has(name)) cur.text += "\n"; else if (name === "img" && attr(t, "alt")) cur.text += ` ${attr(t, "alt")} `;
     if (stack.length && !SKIP.has(name) && attr(t, "id") && /^(section|div|article)$/.test(name)) stack.at(-1).id = attr(t, "id");
   }
   push(); out.title ||= head.replace(/\s+[|·–—-]\s+[^|·–—]*$/, "") || head; return out;

@@ -6,7 +6,7 @@ import { dirname, extname, join, normalize, relative, resolve, sep } from "node:
 import { fileURLToPath } from "node:url";
 import { createEngine } from "../src/engine.js";
 import { buildIndex } from "../tools/build.mjs";
-import { walk } from "../tools/read.mjs";
+import { readHtml, walk } from "../tools/read.mjs";
 const HERE = join(dirname(fileURLToPath(import.meta.url)), ".."), [cmd, ...a] = process.argv.slice(2), opt = (n, d) => (a.includes(n) ? a[a.indexOf(n) + 1] : d), CONFIG = opt("--config", "ask.config.json"), fail = (m) => { console.error(m); process.exit(1); };
 const config = () => { if (!existsSync(CONFIG)) fail(`no ${CONFIG} here. Start with: ask init`); let c; try { c = JSON.parse(readFileSync(CONFIG, "utf8")); } catch (e) { fail(`${CONFIG}: ${e.message}`); } const dir = dirname(resolve(CONFIG)); c.source = resolve(dir, c.source ?? "dist"); c.out = resolve(dir, c.out ?? join(c.source, "ask")); const inside = relative(c.source, c.out); if (inside && !inside.startsWith("..")) c.exclude = [...(c.exclude ?? []), inside.split(sep).join("/")]; return c; };
 const any = (d, end) => { try { return !walk(d, end).next().done; } catch { return false; } };
@@ -17,8 +17,8 @@ if (cmd === "init") {
   if (existsSync(CONFIG)) fail(`${CONFIG} is there already`);
   const asked = a.find((x) => !x.startsWith("--")), built = [asked, "dist", "build", "_site", "public", "out", "site"].find((d) => d && any(d, /\.html?$/i)), md = built ? null : [asked, "docs", "content"].find((d) => d && any(d, /\.(md|mdx)$/i));
   if (!built && !md) fail("no built site (dist, build, _site, public, out) and no docs folder with Markdown here. Name the folder: ask init <folder>");
-  let name = ""; try { name = JSON.parse(readFileSync("package.json", "utf8")).name ?? ""; } catch {}
-  writeFileSync(CONFIG, `${JSON.stringify({ name: name || "This site", about: "Ask a question and read what this site says about it.", lang: "en", source: built ?? md, ...(built ? {} : { kind: "markdown", out: "ask" }), url: "", examples: [] }, null, 2)}\n`); console.log(`${CONFIG} written for ${built ?? md}/. Next: ask build && ask serve`);
+  let name = "", lang = "en"; try { const d = readHtml(readFileSync(join(built, "index.html"), "utf8")); name = d.title; lang = d.lang || lang; } catch {} if (!name) try { name = JSON.parse(readFileSync("package.json", "utf8")).name ?? ""; } catch {}
+  writeFileSync(CONFIG, `${JSON.stringify({ name: name || "this site", about: "Ask a question and read what this site says about it.", lang, source: built ?? md, ...(built ? {} : { kind: "markdown", out: "ask" }), url: "", examples: [] }, null, 2)}\n`); console.log(`${CONFIG} written for ${built ?? md}/. Next: ask build && ask serve`);
 } else if (cmd === "build") {
   const c = config(); let r; try { r = buildIndex(c); } catch (e) { fail(e.message); }
   for (const f of ["ask-site.js", "engine.js", "text.js"]) copyFileSync(join(HERE, "src", f), join(c.out, f));
