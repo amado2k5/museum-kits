@@ -4,7 +4,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const SK = join(dirname(fileURLToPath(import.meta.url)), "..", "skills");
 const tool = (s) => join(SK, s);
@@ -65,7 +65,7 @@ test("mailbox: deliver, broadcast, acknowledge, and refuse unsafe names", () => 
 });
 
 test("decisions: gates come first, rules read the question only, precedents expire and are replaced", async () => {
-  const { decide, key } = await import(tool("decision-ledger/scripts/decide.mjs"));
+  const { decide, key } = await import(pathToFileURL(tool("decision-ledger/scripts/decide.mjs")).href);
   const rules = JSON.parse(readFileSync(tool("decision-ledger/rules.example.json"), "utf8"));
   assert.equal(decide(rules, { question: "Two sources disagree" }).status, "decided");
   assert.equal(decide(rules, { question: "Two sources disagree", action: "delete one" }).status, "needs-person");
@@ -78,7 +78,7 @@ test("decisions: gates come first, rules read the question only, precedents expi
 });
 
 test("quotes: found despite accents and case, refused when altered, short or under another heading", async () => {
-  const { checkClaim } = await import(tool("write-from-sources/scripts/quote-check.mjs"));
+  const { checkClaim } = await import(pathToFileURL(tool("write-from-sources/scripts/quote-check.mjs")).href);
   const t = "Entry One. Born in Málaga in 1850. Entry Two. Born in Rome in 1900.";
   assert.equal(checkClaim({ claim: "x", quote: "BORN in Malaga, in 1850" }, t), null);
   assert.match(checkClaim({ claim: "x", quote: "born in Malaga in 1851" }, t), /not in the source/);
@@ -88,7 +88,7 @@ test("quotes: found despite accents and case, refused when altered, short or und
 });
 
 test("packets: the author cannot verify, and the manifest matches the files", async () => {
-  const { checkPacket } = await import(tool("packet-pipeline/scripts/check-packet.mjs"));
+  const { checkPacket } = await import(pathToFileURL(tool("packet-pipeline/scripts/check-packet.mjs")).href);
   const w = tmp(); mkdirSync(join(w, "files", "docs"), { recursive: true }); writeFileSync(join(w, "files", "docs", "a.md"), "a\n");
   const m = { id: "p", lane: "docs", stage: "verified", author: "a", verifier: "b", base_commit: "abcdef1", summary: "s", files: ["docs/a.md"] };
   const put = (x) => writeFileSync(join(w, "manifest.json"), JSON.stringify({ ...m, ...x }));
@@ -99,7 +99,7 @@ test("packets: the author cannot verify, and the manifest matches the files", as
 });
 
 test("builds: compared by content, not by date", async () => {
-  const { compare } = await import(tool("static-deploy-size/scripts/compare-builds.mjs"));
+  const { compare } = await import(pathToFileURL(tool("static-deploy-size/scripts/compare-builds.mjs")).href);
   const a = tmp(), b = tmp(); for (const [d, x] of [[a, "1"], [b, "2"]]) { writeFileSync(join(d, "same.css"), "s"); writeFileSync(join(d, "p.html"), x); }
   writeFileSync(join(a, "gone.js"), "g"); writeFileSync(join(b, "moved.js"), "g");
   assert.deepEqual(await compare(a, b), { files: 3, same: 1, changed: ["p.html"], added: ["moved.js"], deleted: ["gone.js"], renamed: 1, bytes: 2 });
