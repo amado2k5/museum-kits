@@ -9,12 +9,15 @@ It comes from the work behind [ask.islam.museum](https://ask.islam.museum), wher
 In a project whose built pages are in `dist`, `build`, `_site`, `public` or `out`:
 
 ```bash
-npx github:amado2k5/museum-kits ask init
-npx github:amado2k5/museum-kits ask build
-npx github:amado2k5/museum-kits ask serve
+npm install --save-dev @museum-kits/ask
+npx ask init
+npx ask build
+npx ask serve
 ```
 
-`init` writes `ask.config.json`. `build` writes the index and a ready page into `<your site>/ask/`. Run `build` after each site build, and publish the folder with the rest. No built site? `ask init docs` reads a folder of Markdown.
+`init` writes `ask.config.json`. `build` writes the index and a ready page into `<your site>/ask/`. Run `build` after each site build, and publish the folder with the rest: with `"postbuild": "ask build"` in the scripts of your `package.json`, `npm run build` does both. No built site? `npx ask init docs` reads a folder of Markdown.
+
+Not a Node project? `npx @museum-kits/ask init` works without installing, and so do the others.
 
 To put the box on a page of your own:
 
@@ -90,12 +93,24 @@ This matters more than our table. Write `ask.questions.json`:
 
 Pages with `noindex`, and anything inside `data-ask-ignore`, are left out. Only `<main>` (or the one `<article>`) is read when there is one.
 
+## In your own code
+
+```js
+import "@museum-kits/ask/element";                          // registers <ask-site>, for a bundler
+import { createEngine } from "@museum-kits/ask";            // the answers without the box
+
+const engine = createEngine((file) => fetch(`/ask/${file}`).then((r) => r.json()));
+const answer = await engine.ask("How do I install it?");    // { found, confidence, passages, unknown, ... }
+```
+
+`@museum-kits/ask/build` has `buildIndex` and `makeIndex`, for a build script. All of it has TypeScript types.
+
 ## For AI agents
 
 `ask mcp` serves the same answers over the Model Context Protocol, on this computer:
 
 ```bash
-claude mcp add my-site -- npx github:amado2k5/museum-kits ask mcp --config /path/to/ask.config.json
+claude mcp add my-site -- npx -y @museum-kits/ask mcp --config /path/to/ask.config.json
 ```
 
 MIT
