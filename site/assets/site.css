@@ -23,6 +23,7 @@ p, ul, ol { margin-block: .8rem; } li { margin-block: .3rem; } main ul, main ol 
 .lede { font-size: 1.2rem; line-height: 1.5; color: var(--soft); margin-block-start: 0; text-wrap: pretty; }
 code { font: .9em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: light-dark(#eeeae0, #212d34); padding: .1em .35em; border-radius: .25em; overflow-wrap: anywhere; }
 pre { position: relative; margin: 1rem 0; padding: .9rem 1rem; background: light-dark(#17232a, #0a1013); color: #e6edee; border-radius: .5rem; overflow: auto; line-height: 1.5; } pre code { background: none; padding: 0; overflow-wrap: normal; }
+.wrap pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .box { position: relative; } .box > button { position: absolute; inset-block-start: .45rem; inset-inline-end: .45rem; min-block-size: 2rem; padding: .1rem .7rem; font: 600 .85rem/1 system-ui, sans-serif; color: #e6edee; background: #2b3a42; border: 1px solid #50626b; border-radius: .35rem; cursor: pointer; } .box > button:hover { background: #3a4d57; }
 .box > pre { padding-inline-end: 5.2rem; }
 blockquote { margin: 1rem 0; padding: .9rem 5.2rem .9rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; } blockquote p { margin-block: .5rem; }

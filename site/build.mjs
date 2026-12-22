@@ -43,7 +43,7 @@ const LAYOUT = (p, body, nav) => `<!doctype html>
 <header class="top"><a class="name" href="/">museum-kits</a><nav aria-label="Site"><a href="/find/"${p.path === "find" ? ' aria-current="page"' : ""}>Ask the docs</a><a href="${REPO}">GitHub</a><a href="https://islam.museum">islam.museum</a></nav></header>
 <div class="frame">
 <details class="menu" open><summary>All pages</summary><nav aria-label="Pages">${nav}</nav></details>
-<main id="main">
+<main id="main"${p.path === "prompts" ? ' class="wrap"' : ""}>
 ${body}
 </main>
 </div>
