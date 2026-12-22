@@ -2,7 +2,7 @@
 import { build } from "esbuild";
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { brotliCompressSync } from "node:zlib";
 import words from "../gallery/words.js";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), OUT = join(ROOT, "dist/gallery");
@@ -24,4 +24,4 @@ export async function buildGallery(out = OUT) {
   for (const f of ["index.html", "gallery.css", "gallery.js", "thumbs"]) cpSync(join(ROOT, "gallery", f), join(out, f), { recursive: true });
   return scenes;
 }
-if (process.argv[1]?.endsWith("build.mjs")) for (const s of await buildGallery()) console.log(s.id.padEnd(12), `${(s.bytes / 1024).toFixed(1)} KB compressed, engine and styles included`);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) for (const s of await buildGallery()) console.log(s.id.padEnd(12), `${(s.bytes / 1024).toFixed(1)} KB compressed, engine and styles included`);

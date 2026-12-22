@@ -1,0 +1,14 @@
+[
+  { "ask": "How do I stop an agent from deploying?", "page": "/agent-playbook/human-only-deploys/" },
+  { "ask": "Does a scene work with reduced motion?", "page": "/scroll-scenes/" },
+  { "ask": "How do I send a file to another machine?", "page": "/agent-bridge/skill/" },
+  { "ask": "What is a packet?", "page": "/agent-playbook/packet-pipeline/" },
+  { "ask": "How do I record a decision?", "page": "/agent-playbook/decision-ledger/" },
+  { "ask": "Can I publish to PyPI without a token?", "page": "/release/" },
+  { "ask": "How do I film a web page?", "page": "/toolbox/" },
+  { "ask": "What is the licence?", "page": "/about/" },
+  { "ask": "Is Ask better than Pagefind?", "page": "/ask/" },
+  { "ask": "How do I rename a record in a graph site?", "page": "/graph-site/" },
+  { "ask": "How do I bake bread?", "page": null },
+  { "ask": "Who is the prime minister of Norway?", "page": null }
+]

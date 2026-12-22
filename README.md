@@ -1,6 +1,6 @@
 # museum-kits
 
-Open source developer kits taken out of [islam.museum](https://islam.museum), a free digital museum that runs as a static site and was built largely by AI agents. Take one piece; none needs the others.
+Open source developer kits taken out of [islam.museum](https://islam.museum), a free digital museum that runs as a static site and was built largely by AI agents. Take one piece; none needs the others. [What is proven, and what is new](site/about.md).
 
 ![The voyage scene: a boat sails from a harbour through a storm to a lit town](docs/media/voyage.gif)
 

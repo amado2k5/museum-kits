@@ -18,6 +18,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run check:private
+      - run: npm run site
       - run: node toolbox/names.mjs
   browsers:
     runs-on: ubuntu-latest

@@ -1,0 +1,5 @@
+{
+  "lang": "en",
+  "examples": ["How do I stop an agent from deploying?", "Does a scene work with reduced motion?", "How do I send a file to another machine?"],
+  "same": [["deploy", "deploys", "deployment"], ["colour", "color"], ["mcp", "model context protocol"], ["rtl", "right to left"], ["licence", "license"], ["gpu", "machine"]]
+}

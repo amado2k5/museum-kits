@@ -1,7 +1,7 @@
 {
   "name": "museum-kits",
   "private": true,
-  "description": "Developer kits taken out of https://islam.museum: illustrated scroll scenes, an agent playbook and an ask-your-site engine.",
+  "description": "Developer kits taken out of https://islam.museum: scroll scenes, a question box for static sites, an agent playbook, an agent bridge, starters and small tools.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -14,14 +14,17 @@
     "test": "node tools/test.mjs",
     "test:browser": "node tools/test.mjs browser",
     "check:private": "node tools/check-private.mjs",
-    "gallery": "node packages/scroll-scenes/tools/build.mjs"
+    "gallery": "node packages/scroll-scenes/tools/build.mjs",
+    "site": "node site/build.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
-    "playwright": "1.64.1"
+    "playwright": "1.64.1",
+    "marked": "^18.4.4"
   },
   "version": "0.1.0",
   "bin": {
     "museum-kits": "bin/museum-kits.mjs"
-  }
+  },
+  "homepage": "https://github.com/amado2k5/museum-kits"
 }

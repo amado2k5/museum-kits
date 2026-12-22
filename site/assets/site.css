@@ -1,0 +1,38 @@
+:root { color-scheme: light dark; --bg: light-dark(#faf8f3, #10171b); --card: light-dark(#fff, #19232a); --ink: light-dark(#1b262b, #edf0ef); --soft: light-dark(#55636a, #a9b6bb); --line: light-dark(#d9d5ca, #33414a); --accent: light-dark(#0f5f73, #7fc8d6); --on: light-dark(#fff, #0d1a1f); --ask-accent: var(--accent); --ask-line: var(--line); }
+* { box-sizing: border-box; }
+html { scroll-padding-block-start: 1.5rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.03rem/1.62 system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: .16em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.skip { position: absolute; inset-inline-start: -999px; } .skip:focus { inset: .5rem auto auto .5rem; background: var(--card); padding: .6rem 1rem; z-index: 2; }
+.top, .frame, footer { max-inline-size: 76rem; margin-inline: auto; padding-inline: clamp(1.1rem, 3vw, 2.5rem); }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 2rem; padding-block: 1.1rem; }
+.top nav { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; }
+.name { font-weight: 700; color: var(--ink); text-decoration: none; }
+.frame { display: grid; grid-template-columns: 14.5rem minmax(0, 1fr); gap: 1rem 3.5rem; padding-block: 1rem 4rem; align-items: start; }
+main { max-inline-size: 48rem; min-inline-size: 0; }
+.menu { position: sticky; inset-block-start: 1rem; max-block-size: calc(100vh - 2rem); overflow: auto; font-size: .96rem; }
+.menu summary { display: none; }
+.menu p { margin: 1.3rem 0 .3rem; font-weight: 600; } .menu nav > p:first-child { margin-block-start: .3rem; }
+.menu ul { list-style: none; margin: 0; padding: 0; } .menu ul ul { margin: .1rem 0 .4rem; padding-inline-start: .8rem; border-inline-start: 1px solid var(--line); font-size: .92rem; }
+.menu a { display: block; padding: .22rem 0; color: var(--soft); text-decoration: none; } .menu a:hover { color: var(--ink); text-decoration: underline; } .menu [aria-current] { color: var(--accent); font-weight: 600; }
+h1 { margin: 0 0 .5rem; font-size: clamp(1.9rem, 4.5vw, 2.7rem); line-height: 1.12; letter-spacing: -.022em; text-wrap: balance; }
+h2 { margin: 2.6rem 0 .6rem; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.01em; } h3 { margin: 1.8rem 0 .4rem; font-size: 1.12rem; }
+li:has(> input[type=checkbox]) { list-style: none; margin-inline-start: -1.3rem; }
+p, ul, ol { margin-block: .8rem; } li { margin-block: .3rem; } main ul, main ol { padding-inline-start: 1.3rem; }
+.lede { font-size: 1.2rem; line-height: 1.5; color: var(--soft); margin-block-start: 0; text-wrap: pretty; }
+code { font: .9em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: light-dark(#eeeae0, #212d34); padding: .1em .35em; border-radius: .25em; overflow-wrap: anywhere; }
+pre { position: relative; margin: 1rem 0; padding: .9rem 1rem; background: light-dark(#17232a, #0a1013); color: #e6edee; border-radius: .5rem; overflow: auto; line-height: 1.5; } pre code { background: none; padding: 0; overflow-wrap: normal; }
+.box { position: relative; } .box > button { position: absolute; inset-block-start: .45rem; inset-inline-end: .45rem; min-block-size: 2rem; padding: .1rem .7rem; font: 600 .85rem/1 system-ui, sans-serif; color: #e6edee; background: #2b3a42; border: 1px solid #50626b; border-radius: .35rem; cursor: pointer; } .box > button:hover { background: #3a4d57; }
+.box > pre { padding-inline-end: 5.2rem; }
+blockquote { margin: 1rem 0; padding: .9rem 5.2rem .9rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; } blockquote p { margin-block: .5rem; }
+.wide { overflow: auto; margin-block: 1rem; } table { border-collapse: collapse; min-inline-size: 100%; font-size: .96rem; } th, td { text-align: start; vertical-align: top; padding: .55rem 1rem .55rem 0; border-block-end: 1px solid var(--line); min-inline-size: 6.5rem; } th { font-weight: 600; }
+img { max-inline-size: 100%; block-size: auto; border-radius: .5rem; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; margin: .2rem 0 1.4rem; font-size: .95rem; } .tools button, .go a { font: inherit; min-block-size: 2.3rem; padding: .3rem .9rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--card); color: var(--ink); cursor: pointer; } .tools button:hover { border-color: var(--accent); }
+.go a { display: inline-block; background: var(--accent); border-color: var(--accent); color: var(--on); text-decoration: none; font-weight: 600; padding-block: .5rem; }
+.demo { margin: 1.4rem 0; } .stage { aspect-ratio: 2; border-radius: .7rem; overflow: hidden; background: #0d2233; position: relative; } .stage img, .stage iframe { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; border-radius: 0; object-fit: cover; } .stage iframe { pointer-events: none; } .stage::after { content: ""; position: absolute; inset: 0; } /* Safari scrolls a frame under the pointer even so */
+figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; padding-block-start: .6rem; } figcaption label { font-weight: 600; } figcaption input { flex: 1 1 12rem; min-block-size: 2.2rem; accent-color: var(--accent); }
+main .kits { list-style: none; padding: 0; margin: 0; } .kits li { margin: 0; padding-block: 1rem; border-block-start: 1px solid var(--line); } .kits h3 { margin: 0; font-size: 1.15rem; } .kits p { margin: .2rem 0 .6rem; color: var(--soft); } .kits pre { margin: 0; padding-block: .65rem; } .kits .box > button { inset-block-start: .3rem; }
+footer { border-block-start: 1px solid var(--line); padding-block: 1.2rem 3rem; color: var(--soft); font-size: .96rem; }
+.said { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 56rem) { .frame { grid-template-columns: minmax(0, 1fr); } .menu { position: static; max-block-size: none; border-block: 1px solid var(--line); padding-block: .5rem; } .menu summary { display: list-item; cursor: pointer; font-weight: 600; min-block-size: 1.9rem; } .stage { aspect-ratio: 4 / 3; } .menu a { padding-block: .35rem; } pre code { white-space: pre-wrap; overflow-wrap: anywhere; } }
