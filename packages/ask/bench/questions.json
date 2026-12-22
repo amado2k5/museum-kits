@@ -1,0 +1,390 @@
+{
+ "npm": {
+  "answerable": [
+   [
+    "How do I install exactly what is in my lockfile?",
+    "npm-ci$"
+   ],
+   [
+    "How do I stop other people from installing a broken version?",
+    "npm-deprecate$|npm-unpublish$"
+   ],
+   [
+    "Can I remove a package I published by mistake?",
+    "npm-unpublish$|removal$"
+   ],
+   [
+    "How do I see which packages have newer versions?",
+    "npm-outdated$"
+   ],
+   [
+    "Check my dependencies for security problems",
+    "npm-audit$"
+   ],
+   [
+    "How do I log in to the registry?",
+    "npm-login$|npm-adduser$"
+   ],
+   [
+    "What is the difference between dependencies and devDependencies?",
+    "package-json$|npm-json$"
+   ],
+   [
+    "Which files are included when I publish?",
+    "package-json$|developers$|npm-publish$|npm-pack$|npm-json$"
+   ],
+   [
+    "How do I run a command from a package without installing it?",
+    "npm-exec$|npx$"
+   ],
+   [
+    "Why is this package in my node_modules?",
+    "npm-explain$|npm-ls$"
+   ],
+   [
+    "How do I bump the version number?",
+    "npm-version$"
+   ],
+   [
+    "What does peerDependencies mean?",
+    "package-json$|npm-json$"
+   ],
+   [
+    "Where does npm put global packages?",
+    "folders$|npm-root$|npm-prefix$|npm-global$"
+   ],
+   [
+    "How can I manage several packages in one repository?",
+    "workspaces$"
+   ],
+   [
+    "How do I create a tarball of my package?",
+    "npm-pack$"
+   ],
+   [
+    "How do I clear the cache?",
+    "npm-cache$"
+   ],
+   [
+    "When does the postinstall script run?",
+    "scripts$"
+   ],
+   [
+    "What is a scope?",
+    "scope$"
+   ],
+   [
+    "How do I test a local package in another project?",
+    "npm-link$|developers$"
+   ],
+   [
+    "Which user am I logged in as?",
+    "npm-whoami$"
+   ],
+   [
+    "How do I add another maintainer to my package?",
+    "npm-owner$|npm-access$"
+   ],
+   [
+    "Can I mark a release as beta?",
+    "npm-dist-tag$|npm-publish$"
+   ],
+   [
+    "How do I remove duplicate packages from the tree?",
+    "npm-dedupe$|npm-find-dupes$"
+   ],
+   [
+    "Where are the settings kept?",
+    "npmrc$|npm-config$|config$"
+   ],
+   [
+    "How do I generate a software bill of materials?",
+    "npm-sbom$"
+   ],
+   [
+    "Should I commit package-lock.json?",
+    "package-lock-json$"
+   ],
+   [
+    "How do I find packages that ask for donations?",
+    "npm-fund$"
+   ],
+   [
+    "How do I check that my npm environment is healthy?",
+    "npm-doctor$"
+   ],
+   [
+    "How do I uninstall npm itself?",
+    "removal$"
+   ],
+   [
+    "Can I select packages with something like CSS?",
+    "dependency-selectors$|npm-query$"
+   ]
+  ],
+  "unanswerable": [
+   "How do I roast a chicken?",
+   "Who won the 2010 World Cup?",
+   "How do I deploy to Kubernetes?",
+   "What is the capital of Peru?",
+   "How do I center a div?",
+   "How much does a npm Enterprise licence cost?",
+   "How do I install a Python wheel?",
+   "Which React hook should I use for state?",
+   "What is the phone number of support?",
+   "How do I write a SQL join?"
+  ]
+ },
+ "python": {
+  "answerable": [
+   [
+    "How do I skip to the next iteration of a loop?",
+    "continue$"
+   ],
+   [
+    "What does the pass statement do?",
+    "pass$"
+   ],
+   [
+    "How do I format a number with two decimals?",
+    "formatstrings$|string-methods$|typesseq-strings$|f-strings$"
+   ],
+   [
+    "What is the difference between is and ==?",
+    "is$|comparisons$|identity$|objects$"
+   ],
+   [
+    "How do I catch an exception?",
+    "try$|exceptions$"
+   ],
+   [
+    "What values are considered false?",
+    "truth$|booleans$"
+   ],
+   [
+    "How do I define a function with default arguments?",
+    "function$"
+   ],
+   [
+    "What is a context manager?",
+    "context-managers$|with$"
+   ],
+   [
+    "How do I remove an item from a dictionary?",
+    "typesmapping$|dict$|del$"
+   ],
+   [
+    "How do I set a breakpoint?",
+    "debugger$"
+   ],
+   [
+    "Which operators bind more tightly?",
+    "operator-summary$"
+   ],
+   [
+    "How do I change a variable of the module inside a function?",
+    "global$"
+   ],
+   [
+    "How do I import something from another module?",
+    "import$"
+   ],
+   [
+    "What is a lambda?",
+    "lambda$"
+   ],
+   [
+    "How do I split a string on commas?",
+    "string-methods$"
+   ],
+   [
+    "Are lists mutable?",
+    "typesseq-mutable$|typesseq$|types$|objects$|lists$"
+   ],
+   [
+    "How do I match a value against patterns?",
+    "match$"
+   ],
+   [
+    "What happens to a name after del?",
+    "del$"
+   ],
+   [
+    "How do I make a class behave like a number?",
+    "numeric-types$|specialnames$"
+   ],
+   [
+    "What does yield do in a function?",
+    "yield$|types$"
+   ],
+   [
+    "How do I get part of a list?",
+    "slicings$|typesseq$|sequence-types$|subscriptions$"
+   ],
+   [
+    "What does the else clause of a loop mean?",
+    "for$|while$|else$|break$"
+   ],
+   [
+    "Which words cannot be used as names?",
+    "identifiers$"
+   ],
+   [
+    "How do names starting with two underscores work?",
+    "id-classes$|atom-identifiers$|identifiers$"
+   ],
+   [
+    "How do I check a condition while debugging?",
+    "assert$"
+   ],
+   [
+    "How do I raise an error from another error?",
+    "raise$"
+   ],
+   [
+    "How do I write an imaginary number?",
+    "imaginary$|numbers$"
+   ],
+   [
+    "What is the power operator?",
+    "power$"
+   ],
+   [
+    "How do I write a coroutine?",
+    "async$|await$|specialnames$"
+   ],
+   [
+    "What does Ellipsis stand for?",
+    "bltin-ellipsis-object$|types$"
+   ]
+  ],
+  "unanswerable": [
+   "How do I bake sourdough bread?",
+   "How do I plot a chart with matplotlib?",
+   "Who won the Nobel prize for physics?",
+   "How do I install pip on Windows?",
+   "What is the weather in Oslo?",
+   "How do I query a PostgreSQL database?",
+   "How do I train a neural network?",
+   "What is the salary of a programmer?",
+   "How do I write a Dockerfile?",
+   "Which is the longest river in Africa?"
+  ]
+ },
+ "git": {
+  "answerable": [
+   [
+    "How do I undo a commit that is already published?",
+    "git-revert$"
+   ],
+   [
+    "How do I put my unfinished changes aside for a while?",
+    "git-stash$"
+   ],
+   [
+    "How do I find the commit that introduced a bug?",
+    "git-bisect$"
+   ],
+   [
+    "Who last changed each line of a file?",
+    "git-blame$|git-annotate$"
+   ],
+   [
+    "How do I combine several commits into one?",
+    "git-rebase$|git-merge$"
+   ],
+   [
+    "How do I copy one commit onto another branch?",
+    "git-cherry-pick$"
+   ],
+   [
+    "How do I download only the recent history?",
+    "git-clone$|git-fetch$|git-pull$|shallow$"
+   ],
+   [
+    "How do I delete a branch on the server?",
+    "git-push$"
+   ],
+   [
+    "How do I rename a branch?",
+    "git-branch$"
+   ],
+   [
+    "How do I sign a tag?",
+    "git-tag$"
+   ],
+   [
+    "What is a fast-forward merge?",
+    "git-merge$|git-push$|gitglossary$|git-pull$"
+   ],
+   [
+    "How do I work on two branches at the same time in different folders?",
+    "git-worktree$"
+   ],
+   [
+    "Which files does git ignore?",
+    "gitignore$|git-check-ignore$|git-ls-files$"
+   ],
+   [
+    "How do I change the message of the last commit?",
+    "git-commit$"
+   ],
+   [
+    "How do I set my name and email address?",
+    "git-config$|git-commit$|gittutorial$|giteveryday$|git$|git-var$"
+   ],
+   [
+    "How do I recover a lost commit?",
+    "git-reflog$|git-fsck$|gitcore-tutorial$|git-reset$"
+   ],
+   [
+    "What is a detached HEAD?",
+    "git-checkout$|git-switch$|gitglossary$"
+   ],
+   [
+    "How do I remove a file from the index but keep it on disk?",
+    "git-rm$|git-reset$|git-restore$"
+   ],
+   [
+    "How do I search for text in tracked files?",
+    "git-grep$"
+   ],
+   [
+    "How do I check out only some directories?",
+    "git-sparse-checkout$|git-clone$|git-read-tree$"
+   ],
+   [
+    "How do I reuse a recorded conflict resolution?",
+    "git-rerere$"
+   ],
+   [
+    "How do I make a zip of a tree?",
+    "git-archive$"
+   ],
+   [
+    "How do I remove untracked files?",
+    "git-clean$"
+   ],
+   [
+    "How do I run a script before every commit?",
+    "githooks$|git-hook$"
+   ],
+   [
+    "How do I send patches by email?",
+    "git-send-email$|git-format-patch$"
+   ]
+  ],
+  "unanswerable": [
+   "How do I boil an egg?",
+   "Who painted the Mona Lisa?",
+   "How do I resize an image in CSS?",
+   "What is the price of gold?",
+   "How do I start a PostgreSQL server?",
+   "Which vitamins are in spinach?",
+   "How do I grow tomatoes?",
+   "What time does the train leave?",
+   "How do I train a neural network?",
+   "How do I file my taxes?"
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@museum-kits/ask",
+  "version": "0.1.0",
+  "description": "Experimental: let readers ask your static site questions and get its own passages back, with links. No model, no key, no server. From the work behind ask.islam.museum (https://islam.museum).",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/amado2k5/museum-kits/tree/main/packages/ask",
+  "repository": { "type": "git", "url": "git+https://github.com/amado2k5/museum-kits.git", "directory": "packages/ask" },
+  "keywords": ["static-site-search", "question-answering", "extractive", "offline", "web-component", "mcp", "documentation", "withastro"],
+  "engines": { "node": ">=20" },
+  "bin": { "ask": "bin/ask.mjs" },
+  "exports": { ".": "./src/engine.js", "./text": "./src/text.js", "./element": "./src/ask-site.js", "./build": "./tools/build.mjs", "./package.json": "./package.json" },
+  "files": ["src", "bin", "tools", "page"],
+  "sideEffects": ["./src/ask-site.js"]
+}

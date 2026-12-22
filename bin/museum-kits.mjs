@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const KITS = {
   scenes: [["packages/scroll-scenes/bin/scroll-scenes.mjs"], "illustrated scroll intros        scenes list | scenes add skyline"],
+  ask: [["packages/ask/bin/ask.mjs"], "questions to your static site     ask init | ask build | ask serve"],
   site: [["starters/starters.mjs", "site"], "a site from linked records       site new my-site"],
   release: [["starters/starters.mjs", "release"], "publish from a git tag           release add npm"],
   film: [["toolbox/page-film.mjs"], "film a web page from a script    film film.json --gif"],

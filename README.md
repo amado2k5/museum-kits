@@ -9,11 +9,10 @@ Open source developer kits taken out of [islam.museum](https://islam.museum), a 
 | [**Scroll scenes**](packages/scroll-scenes) | Illustrated scroll intros drawn in code, to copy and own | `npx github:amado2k5/museum-kits scenes add skyline` |
 | [**Agent playbook**](playbook) | Several coding agents on one repository, without losing control of what lands | `/plugin marketplace add amado2k5/museum-kits` |
 | [**Agent bridge**](agent-bridge) | Messages, files and work between agents on different machines, rented GPUs included | one Python file |
+| [**Ask**](packages/ask) *(experimental)* | Questions to your static site, answered with its own passages. No model, no key | `npx github:amado2k5/museum-kits ask init` |
 | [**Graph site**](starters/graph-site) | A site of linked records from plain text files, with an API | `npx github:amado2k5/museum-kits site new my-site` |
 | [**Publish everywhere**](starters/release) | Release to npm, PyPI or a container registry from a git tag | `npx github:amado2k5/museum-kits release add npm` |
 | [**Toolbox**](toolbox) | Film a web page, translate many documents, check file names | single files |
-
-Coming next: an *experimental* kit that answers questions about your own static site with passages and links, with no model and no key. See the original on [ask.islam.museum](https://ask.islam.museum).
 
 ## Contributing
 
