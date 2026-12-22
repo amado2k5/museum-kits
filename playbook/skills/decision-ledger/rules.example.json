@@ -1,0 +1,14 @@
+{
+  "refuse": [
+    { "id": "no-secrets", "match": "\\b(commit|paste|print|share)\\b[^\\n]*\\b(secret|password|api key|private key)\\b", "why": "Secrets never go into the repository, a log or a message." }
+  ],
+  "ask_person": [
+    { "id": "irreversible", "match": "\\b(deploy|delete|drop table|force.push|publish)", "why": "A person decides anything that is public or cannot be undone." },
+    { "id": "money", "match": "\\b(buy|purchase|rent|upgrade (the )?plan|spend)\\b", "why": "A person decides spending." }
+  ],
+  "rules": [
+    { "id": "duplicate-record", "match": "\\bduplicate\\b", "answer": "Keep the richer one and add the other's name as an alias. Lose nothing." },
+    { "id": "sources-disagree", "match": "\\bsources?\\b[^\\n]*\\b(disagree|conflict)", "answer": "Keep both readings, each with its source. Do not choose." }
+  ],
+  "default": "Keep the current state, log the question and take the next item."
+}

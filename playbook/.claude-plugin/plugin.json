@@ -1,0 +1,10 @@
+{
+  "name": "agent-playbook",
+  "version": "0.1.0",
+  "description": "Coordinate several coding agents on one repository: work packets, a single lander, a file mailbox, a decision ledger, checked sources and deploys that only a person starts. Used to build https://islam.museum",
+  "author": { "name": "islam.museum", "url": "https://islam.museum" },
+  "homepage": "https://github.com/amado2k5/museum-kits/tree/main/playbook",
+  "repository": "https://github.com/amado2k5/museum-kits",
+  "license": "MIT",
+  "keywords": ["agents", "multi-agent", "workflow", "review", "coordination"]
+}

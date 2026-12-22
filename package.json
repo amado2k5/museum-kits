@@ -1,0 +1,12 @@
+{
+  "name": "museum-kits",
+  "private": true,
+  "description": "Developer kits taken out of https://islam.museum: an agent playbook, illustrated scroll scenes and an ask-your-site engine.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test \"playbook/test/*.test.mjs\"",
+    "check:private": "node tools/check-private.mjs"
+  }
+}
