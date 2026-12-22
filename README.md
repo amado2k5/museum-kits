@@ -5,8 +5,12 @@ Open source developer kits taken out of [islam.museum](https://islam.museum), a 
 ### [Agent playbook](playbook)
 Run several coding agents on one repository without losing control of what lands. Twelve skills, five prompts and six small tools with no dependencies.
 
-### Scroll scenes *(being extracted)*
-Illustrated scroll intros drawn in code, to copy and own. See them live on [islam.museum](https://islam.museum).
+### [Scroll scenes](packages/scroll-scenes)
+Illustrated scroll intros drawn in code, to copy and own. Six scenes, no image files, no dependencies. The originals run live on [islam.museum](https://islam.museum).
+
+```bash
+npx github:amado2k5/museum-kits scenes add skyline
+```
 
 ### Ask kit *(experimental, being extracted)*
 Answers questions about a static site with passages and links, in the browser, with no model and no key. See it live on [ask.islam.museum](https://ask.islam.museum).

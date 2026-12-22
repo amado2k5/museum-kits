@@ -1,0 +1,46 @@
+/* Scroll scenes. Every rule is under [data-ss], which only the script sets: without it the captions are ordinary text.
+   Set these on the element or above it: --ss-font, --ss-ink, --ss-accent, --ss-shadow */
+[data-ss] { position: relative; block-size: calc(var(--ss-pages, 5) * 100vh); }
+[data-ss][data-still] { block-size: auto; }
+.ss-stage { position: sticky; inset-block-start: 0; block-size: 100vh; overflow: hidden; isolation: isolate; contain: layout paint style; --_ink: var(--ss-ink, #f9f8f6); --_shadow: var(--ss-shadow, rgb(6 18 26 / .55)); --_accent: var(--ss-accent, #e3c27a); color: var(--_ink); }
+.ss-stage[data-tone="light"] { --_ink: var(--ss-ink-light, #14252b); --_shadow: var(--ss-shadow-light, rgb(249 246 238 / .72)); --_accent: var(--ss-accent-light, #7a5a17); }
+[data-still] > .ss-stage { position: relative; }
+.ss-art, .ss-veil, .ss-captions { position: absolute; inset: 0; }
+.ss-veil { opacity: 0; }
+.ss-veil, .ss-art { pointer-events: none; }
+/* Drawings are laid out from the left in both directions; a scene mirrors itself when it travels. */
+.ss-layer { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+[data-near] .ss-move { will-change: transform; }
+.ss-layer > svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+
+.ss-captions { pointer-events: none; }
+.ss-captions > .ss-caption { position: absolute; inset-inline: clamp(1.25rem, 6vw, 6rem); margin: 0; text-align: center; text-wrap: balance; pointer-events: auto; isolation: isolate; font-family: var(--ss-font, inherit); color: var(--_ink); }
+.ss-captions > [data-at="top"] { inset-block-start: clamp(3.5rem, 13vh, 8rem); }
+.ss-captions > [data-at="mid"] { inset-block-start: 50%; translate: 0 -50%; }
+.ss-captions > .ss-caption > :is(h1, h2, h3, p) { margin: 0 auto; color: inherit; }
+.ss-captions > .ss-caption > :is(h1, h2, h3) { max-inline-size: 22ch; font-size: clamp(2.1rem, 6.2vw, 5.2rem); line-height: 1.08; font-weight: 650; text-shadow: 0 2px 28px var(--_shadow); }
+.ss-captions > [data-small] > :is(h1, h2, h3) { font-size: clamp(1.7rem, 4.2vw, 3.4rem); }
+.ss-captions > .ss-caption > p { max-inline-size: 38ch; margin-block-start: .8em; font-size: clamp(1rem, 1.8vw, 1.3rem); line-height: 1.5; text-shadow: 0 1px 18px var(--_shadow); }
+.ss-captions > .ss-caption > :is(h1, h2, h3):lang(ar, ur, fa, he) { line-height: 1.35; letter-spacing: 0; }
+.ss-captions > [data-shade]::before { content: ""; position: absolute; inset: -1.8rem -100vw; z-index: -1; background: linear-gradient(to bottom, transparent, var(--_shadow) 28%, var(--_shadow) 72%, transparent); }
+[data-still] > .ss-caption { max-inline-size: 60ch; margin: 2rem auto; padding-inline: 1.25rem; }
+
+.ss-foot { position: absolute; inset-inline: 0; inset-block-end: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 3vw, 2.2rem) max(1rem, env(safe-area-inset-bottom)); font: 600 .9rem/1 system-ui, sans-serif; }
+.ss-count { min-inline-size: 5ch; font-variant-numeric: tabular-nums; }
+.ss-hint { padding: .6rem 1.1rem; border-radius: 99px; background: var(--_shadow); animation: ss-nudge 1.6s ease-in-out infinite alternate; }
+.ss-hint::after { content: " \2193"; }
+.ss-skip { appearance: none; min-block-size: 44px; padding: .6rem 1.15rem; border: 1px solid color-mix(in srgb, var(--_ink) 50%, transparent); border-radius: 99px; background: var(--_shadow); color: var(--_ink); font: inherit; cursor: pointer; }
+.ss-skip:hover { background: var(--_ink); color: var(--ss-page, #fff); }
+.ss-stage[data-tone="dark"] .ss-skip:hover { color: #14252b; }
+.ss-skip:focus-visible { outline: 3px solid var(--_accent); outline-offset: 3px; }
+.ss-bar { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 3px; background: var(--_accent); transform: scaleX(0); transform-origin: 0 50%; }
+.ss-stage[data-dir="rtl"] .ss-bar { transform-origin: 100% 50%; }
+.ss-end { position: absolute; inset-block-end: 0; outline: 0; }
+[data-still] :is(.ss-foot, .ss-bar) { display: none; }
+
+.ss-twinkle { animation: ss-twinkle 3.2s ease-in-out infinite alternate; }
+.ss-twinkle:nth-child(3n) { animation-duration: 4.6s; }
+[data-ss]:not([data-near]) :is(.ss-twinkle, .ss-hint), [data-still] .ss-twinkle { animation: none; }
+@keyframes ss-twinkle { from { opacity: .25; } }
+@keyframes ss-nudge { to { transform: translateY(4px); } }
+@media print { [data-ss] { block-size: auto; } .ss-stage { position: static; block-size: auto; color: #000; --_ink: #000; contain: none; } :is(.ss-art, .ss-veil, .ss-foot, .ss-bar) { display: none; } .ss-captions, .ss-captions > .ss-caption { position: static; opacity: 1 !important; transform: none !important; translate: none; } }

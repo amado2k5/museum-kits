@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>try</title>
+<link rel="stylesheet" href="../src/scroll-scenes.css"><style>body{margin:0;background:#f4f0e8;font-family:Georgia,serif}main{padding:4rem;height:120vh}</style>
+<section id="s"><div><h1>First words</h1><p>A line under them.</p></div><div><h2>Second</h2><p>More.</p></div><div><h2>Third</h2><p>More.</p></div><div><h2>Fourth</h2></div><div><h2>Last</h2><p><a href="#m">A link</a></p></div></section><main id="m">The page goes on.</main>
+<script type="module">
+import { mount } from "../src/scroll-scenes.js";
+const q = new URLSearchParams(location.search); if (q.has("rtl")) document.documentElement.dir = "rtl";
+window.errs = []; addEventListener("error", (e) => errs.push(e.message));
+const s = (await import(`../src/scenes/${q.get("s") ?? "skyline"}.js`)).default; window.h = mount(document.getElementById("s"), s, { motion: q.get("m") ?? "auto" });
+</script></html>

@@ -1,0 +1,5 @@
+// Takes the gallery's small pictures from the scenes themselves: node tools/thumbs.mjs
+import { chromium } from "playwright"; import { serve } from "../../../tools/serve.mjs"; import words from "../gallery/words.js"; import { dirname, join } from "node:path"; import { fileURLToPath } from "node:url";
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), AT = { skyline: .56, voyage: .24, observatory: .5, waterwheel: .06, compass: .9, sundial: .3 }, s = await serve(ROOT), b = await chromium.launch();
+await Promise.all(Object.keys(words).map(async (id) => { const p = await b.newPage({ viewport: { width: 960, height: 540 } }); await p.goto(`${s.url}/gallery/try.html?s=${id}`); await p.waitForFunction(() => window.h); await p.addStyleTag({ content: ".ss-foot,.ss-bar,.ss-captions{display:none}" }); await p.evaluate((v) => scrollTo(0, (document.querySelector("#s").offsetHeight - innerHeight) * v), AT[id]); await p.waitForFunction((v) => Math.abs(h.progress - v) < .002, AT[id]); await p.waitForTimeout(200); await p.screenshot({ path: join(ROOT, `gallery/thumbs/${id}.jpg`), type: "jpeg", quality: 82 }); }));
+await b.close(); s.close();

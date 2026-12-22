@@ -1,0 +1,51 @@
+{
+  "name": "@museum-kits/scroll-scenes",
+  "version": "0.1.0",
+  "description": "Illustrated scroll scenes drawn in code, to copy and own. Native scrolling, reduced motion, right to left, no dependencies. Taken from https://islam.museum, where the originals run live.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://github.com/amado2k5/museum-kits/tree/main/packages/scroll-scenes",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amado2k5/museum-kits.git",
+    "directory": "packages/scroll-scenes"
+  },
+  "keywords": [
+    "scroll-animation",
+    "parallax",
+    "scrollytelling",
+    "svg",
+    "intro",
+    "hero",
+    "rtl",
+    "reduced-motion",
+    "vanilla-js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/scroll-scenes.d.ts",
+      "default": "./src/scroll-scenes.js"
+    },
+    "./kit": {
+      "types": "./src/kit.d.ts",
+      "default": "./src/kit.js"
+    },
+    "./style.css": "./src/scroll-scenes.css",
+    "./scenes/*": {
+      "types": "./src/scene.d.ts",
+      "default": "./src/scenes/*.js"
+    }
+  },
+  "bin": {
+    "scroll-scenes": "bin/scroll-scenes.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "*.css"
+  ]
+}

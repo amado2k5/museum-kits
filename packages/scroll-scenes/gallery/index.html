@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll scenes: illustrated intros to copy and own</title>
+<meta name="description" content="Six illustrated scroll scenes drawn in code. Change the words and the colours, then copy the code or download one HTML file. No image files, no dependencies. Taken from https://islam.museum.">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header class="top">
+  <h1>Scroll scenes</h1>
+  <p>Illustrated intros drawn in code. Pick one, make it yours, take the file.</p>
+</header>
+<main>
+  <ul class="picker" id="picker" aria-label="Scenes"></ul>
+  <section class="bench" aria-labelledby="name">
+    <div class="view">
+      <div class="bar">
+        <button type="button" id="replay">Back to start</button>
+        <span class="group" role="group" aria-label="Preview as">
+          <button type="button" data-size="wide" aria-pressed="true">Desktop</button><button type="button" data-size="phone" aria-pressed="false">Phone</button>
+        </span>
+        <label><input type="checkbox" id="rtl"> Right to left</label>
+        <label><input type="checkbox" id="still"> Reduced motion</label>
+        <button type="button" id="full">Open full size</button>
+      </div>
+      <div class="screen" id="screen"><iframe id="frame" title="Scene preview. Scroll inside it to play."></iframe></div>
+    </div>
+    <div class="edit">
+      <h2 id="name"></h2>
+      <p id="about"></p>
+      <p class="size" id="size"></p>
+      <label class="field">Shift every colour <input type="range" id="hue" min="-180" max="180" value="0" step="5"></label>
+      <details><summary>Change single colours</summary><div class="colors" id="colors"></div></details>
+      <details open><summary>Change the words</summary><div class="words" id="words"></div></details>
+      <div class="take">
+        <button type="button" class="main" id="download">Download HTML</button>
+        <button type="button" id="copy">Copy the code</button>
+      </div>
+      <p class="said" id="said" role="status"></p>
+    </div>
+  </section>
+  <section class="notes">
+    <h2>What you get</h2>
+    <ul>
+      <li>The download is one HTML file that works offline.</li>
+      <li>The page scrolls by itself. Nothing takes over the wheel, the keys or the touch.</li>
+      <li>Readers who ask for reduced motion get one still picture and all the words.</li>
+      <li>Without JavaScript, the words remain as ordinary text.</li>
+      <li>MIT licence. The scenes come from <a href="https://islam.museum">islam.museum</a>, where the originals run live.</li>
+    </ul>
+    <p><a href="https://github.com/amado2k5/museum-kits/tree/main/packages/scroll-scenes">Source and documentation on GitHub</a></p>
+  </section>
+</main>
+<noscript><p class="top">The gallery needs JavaScript. The scenes' source is on <a href="https://github.com/amado2k5/museum-kits/tree/main/packages/scroll-scenes">GitHub</a>.</p></noscript>
+<script type="module" src="gallery.js"></script>
+</body>
+</html>
