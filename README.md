@@ -5,6 +5,9 @@ Open source developer kits taken out of [islam.museum](https://islam.museum), a 
 ### [Agent playbook](playbook)
 Run several coding agents on one repository without losing control of what lands. Twelve skills, five prompts and six small tools with no dependencies.
 
+### [Agent bridge](agent-bridge)
+Messages, files and work orders between agents on different machines, rented GPU boxes included, through one private git repository. One Python file.
+
 ### [Scroll scenes](packages/scroll-scenes)
 Illustrated scroll intros drawn in code, to copy and own. Six scenes, no image files, no dependencies. The originals run live on [islam.museum](https://islam.museum).
 

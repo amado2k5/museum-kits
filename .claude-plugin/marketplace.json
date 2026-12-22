@@ -1,12 +1,22 @@
 {
   "name": "museum-kits",
-  "owner": { "name": "islam.museum", "url": "https://islam.museum" },
-  "metadata": { "description": "Skills for running several coding agents on one repository, used to build https://islam.museum" },
+  "owner": {
+    "name": "islam.museum",
+    "url": "https://islam.museum"
+  },
+  "metadata": {
+    "description": "Skills for running several coding agents, on one computer or many, used to build https://islam.museum"
+  },
   "plugins": [
     {
       "name": "agent-playbook",
       "source": "./playbook",
       "description": "Coordinate several coding agents on one repository: work packets, a single lander, a file mailbox, a decision ledger, checked sources and deploys that only a person starts. Used to build https://islam.museum"
+    },
+    {
+      "name": "agent-bridge",
+      "source": "./agent-bridge",
+      "description": "Messages, files and work orders between agents on different machines through one private git repository, and careful use of rented GPUs. An earlier form joined the machines behind https://islam.museum"
     }
   ]
 }

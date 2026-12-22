@@ -1,0 +1,10 @@
+{
+  "name": "agent-bridge",
+  "version": "0.1.0",
+  "description": "Messages, files and work orders between agents on different machines through one private git repository, and careful use of rented GPUs. An earlier form joined the machines behind https://islam.museum",
+  "author": { "name": "islam.museum", "url": "https://islam.museum" },
+  "homepage": "https://github.com/amado2k5/museum-kits/tree/main/agent-bridge",
+  "repository": "https://github.com/amado2k5/museum-kits",
+  "license": "MIT",
+  "keywords": ["agents", "multi-agent", "gpu", "vast.ai", "ollama", "file-transfer", "queue"]
+}
