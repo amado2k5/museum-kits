@@ -5,7 +5,7 @@ const RULES = [
   ["home folder path", /\/(Users|home)\/(?!<)[a-z][\w.-]+\//i], ["volume path", /\/Volumes\/\w+/],
   ["IP address", /\b(?!127\.|0\.0\.0\.0|10\.0\.0\.|192\.0\.2\.|198\.51\.100\.|203\.0\.113\.)(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b(?!\.\d)/],
   ["private key", /-----BEGIN [A-Z ]*PRIVATE KEY-----/], ["token", /\b(ghp_|gho_|github_pat_|npm_|sk-|hf_|AKIA)[A-Za-z0-9_-]{16,}/],
-  ["email address", /\b[\w.+-]+@(?!example\.|users\.noreply\.)[\w-]+\.(com|org|net|museum|io|ai|edu)\b/i],
+  ["email address", /\b(?!git@)[\w.+-]+@(?!example\.|users\.noreply\.)[\w-]+\.(com|org|net|museum|io|ai|edu)\b/i],
 ];
 const files = execFileSync("git", ["ls-files", "-co", "--exclude-standard"], { encoding: "utf8" }).split("\n").filter((f) => f && existsSync(f) && f !== "tools/check-private.mjs" && !/\.(png|jpg|webp|woff2|bin|gif|mp4)$/.test(f));
 let bad = 0;
