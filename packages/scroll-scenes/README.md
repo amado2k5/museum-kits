@@ -60,6 +60,47 @@ mount(document.querySelector("#intro"), skyline);
 
 With the package installed, `npx scroll-scenes add skyline` copies a scene out of it, for the day you want to change one.
 
+In a TypeScript file, write `document.querySelector("#intro")!`: the `!` says that the element is there.
+
+### In Astro
+
+Add a scene with either of the two commands above, then use it in a page:
+
+```astro
+---
+import "@museum-kits/scroll-scenes/style.css";
+---
+<section id="intro">
+  <div><h1>A city at dusk</h1></div>
+  <div><h2>Welcome in</h2></div>
+</section>
+
+<script>
+  import { mount } from "@museum-kits/scroll-scenes";
+  import skyline from "@museum-kits/scroll-scenes/scenes/skyline";
+  mount(document.querySelector("#intro")!, skyline);
+</script>
+```
+
+For copied files, import from `../scroll-scenes/` instead. If your site uses `ClientRouter`, mount the scene each time its page is shown and remove it when the reader leaves:
+
+```astro
+<script>
+  import { mount } from "@museum-kits/scroll-scenes";
+  import skyline from "@museum-kits/scroll-scenes/scenes/skyline";
+  let scene: ReturnType<typeof mount> | undefined;
+  document.addEventListener("astro:page-load", () => {
+    const intro = document.querySelector("#intro");
+    scene = intro ? mount(intro, skyline) : undefined;
+  });
+  document.addEventListener("astro:before-swap", () => scene?.destroy());
+</script>
+```
+
+Tried with Astro 7.5 in Chromium, Firefox and WebKit.
+
+### Pick by eye
+
 To pick by eye instead, run the gallery. It lets you change words and colours and download one HTML file that works offline:
 
 ```bash
