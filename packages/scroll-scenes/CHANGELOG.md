@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed: a scene copied with `scroll-scenes add` failed the type check of a strict TypeScript project, Astro's `astro check` included. The command now writes a small type file beside each scene. If you copied a scene before, run the same command again: it adds that file and keeps everything you changed.
+- The README shows how to use a scene in Astro, with and without `ClientRouter`.
+
 ## 0.1.0
 
 The first version.

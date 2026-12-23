@@ -1,6 +1,6 @@
 {
   "name": "@museum-kits/scroll-scenes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Illustrated scroll scenes drawn in code, to copy and own. Native scrolling, reduced motion, right to left, no dependencies. Taken from https://islam.museum, where the originals run live.",
   "license": "MIT",
   "type": "module",
